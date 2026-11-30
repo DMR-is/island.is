@@ -7,7 +7,7 @@ locals {
   # root.hcl there writes state to "<env>-<tenant>-terraform-state".
   infra_state_bucket = "${local.env}-${local.tenant}-terraform-state"
 
-  domain = "rettarvorslugatt.dmr.is"
+  domain = "rettarvorslugatt.is"
 
   # DMR shared ECR registry (account 592944621100, eu-west-1) holding the
   # judicial-system images. Same registry for every environment.
