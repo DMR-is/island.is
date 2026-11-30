@@ -147,7 +147,7 @@ describe('InternalNotificationController - Send appeal to court of appeals notif
 
       expect(mockSmsService.sendSms).toHaveBeenCalledWith(
         [court.mobile],
-        `Úrskurður hefur verið kærður í máli ${courtCaseNumber}. Sjá nánar á rettarvorslugatt.island.is`,
+        `Úrskurður hefur verið kærður í máli ${courtCaseNumber}. Sjá nánar á rettarvorslugatt.is`,
       )
       expect(then.result).toEqual({ delivered: true })
     })
@@ -200,7 +200,7 @@ describe('InternalNotificationController - Send appeal to court of appeals notif
       )
       expect(mockSmsService.sendSms).toHaveBeenCalledWith(
         [court.mobile],
-        `Úrskurður hefur verið kærður í máli ${courtCaseNumber}. Sjá nánar á rettarvorslugatt.island.is`,
+        `Úrskurður hefur verið kærður í máli ${courtCaseNumber}. Sjá nánar á rettarvorslugatt.is`,
       )
       expect(then.result).toEqual({ delivered: true })
     })
@@ -230,11 +230,11 @@ describe('InternalNotificationController - Send appeal to court of appeals notif
       )
       expect(mockSmsService.sendSms).toHaveBeenCalledWith(
         [court.mobile],
-        `Úrskurður hefur verið kærður í máli ${courtCaseNumber}. Sjá nánar á rettarvorslugatt.island.is`,
+        `Úrskurður hefur verið kærður í máli ${courtCaseNumber}. Sjá nánar á rettarvorslugatt.is`,
       )
       expect(mockSmsService.sendSms).toHaveBeenCalledWith(
         [prosecutor.mobile],
-        `Úrskurður hefur verið kærður í máli ${courtCaseNumber}. Sjá nánar á rettarvorslugatt.island.is`,
+        `Úrskurður hefur verið kærður í máli ${courtCaseNumber}. Sjá nánar á rettarvorslugatt.is`,
       )
 
       expect(then.result).toEqual({ delivered: true })

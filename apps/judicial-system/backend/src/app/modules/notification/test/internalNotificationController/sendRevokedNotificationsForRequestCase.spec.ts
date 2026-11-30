@@ -238,7 +238,7 @@ describe('InternalNotificationController - Send revoked notifications for reques
         expect(mockEmailService.sendEmail).not.toHaveBeenCalledWith(
           expect.objectContaining({
             to: [{ address: defender.email, name: defender.name }],
-            html: expect.stringContaining('rettarvorslugatt.island.is'),
+            html: expect.stringContaining('rettarvorslugatt.is'),
           }),
         )
         expect(then.result).toEqual({ delivered: true })
