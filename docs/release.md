@@ -54,7 +54,8 @@ Steps:
    Fails if the tag already exists (nothing new to release).
 
 3. **Release notes.** Built by git-cliff from `scripts/dmr/cliff.toml`.
-   Only PR titles (`... (#123)`) of type feat, fix, perf, refactor, revert.
+   Only PR titles of type feat, fix, perf, refactor, revert. Squash merges
+   use the commit title (`... (#123)`). Merge commits use the PR title line.
    `chore`, `docs`, `ci` etc. are left out. The first release (`1.0.0`) has a
    one-line note, since there is no earlier tag.
 4. **Promote images.** Each dev image of this commit gets a second tag,
