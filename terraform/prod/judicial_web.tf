@@ -4,7 +4,7 @@
 # Single-host path split: web is the "/*" catch-all at listener priority 100,
 # evaluated AFTER api's /api/* rule (10). Same-origin with api (no CORS).
 #
-#   API_URL          = https://rettarvorslugatt.dmr.is (apex, browser)
+#   API_URL          = https://rettarvorslugatt.is (apex, browser)
 #   INTERNAL_API_URL = http://judicial-system-api.dmr.local:3333   (server-side, CloudMap)
 
 locals {
