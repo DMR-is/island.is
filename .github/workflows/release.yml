@@ -85,7 +85,7 @@ jobs:
             tag=$(git-cliff -c "$cfg" --unreleased --bumped-version)
           fi
           if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-            echo "::error::$tag already exists. Nothing new to release?"
+            echo "::error::$tag already exists. No feat/fix PR since the last release?"
             exit 1
           fi
           v="${tag#judicial-v}"
