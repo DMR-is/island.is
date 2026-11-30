@@ -129,7 +129,7 @@ describe('InternalNotificationController - Send revoked notifications for indict
         expect.objectContaining({
           to: [{ address: defender.email, name: defender.name }],
           subject,
-          html: `${prosecutorsOfficeName} hefur afturkallað ákæru í máli ${courtCaseNumber}.<br /><br />Hægt er að nálgast yfirlitssíðu málsins á <a href="${mockConfig.clientUrl}/verjandi/akaera/${theCase.id}">rettarvorslugatt.island.is</a>.`,
+          html: `${prosecutorsOfficeName} hefur afturkallað ákæru í máli ${courtCaseNumber}.<br /><br />Hægt er að nálgast yfirlitssíðu málsins á <a href="${mockConfig.clientUrl}/verjandi/akaera/${theCase.id}">rettarvorslugatt.is</a>.`,
         }),
       )
       expect(mockNotificationRepositoryService.create).toHaveBeenCalledWith({

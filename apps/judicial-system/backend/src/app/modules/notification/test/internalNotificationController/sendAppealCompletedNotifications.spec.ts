@@ -178,7 +178,7 @@ describe('InternalNotificationController - Send appeal completed notifications',
       )
       expect(mockSmsService.sendSms).toHaveBeenCalledWith(
         [prosecutor.mobile],
-        `Landsréttur hefur úrskurðað í máli ${appealCaseNumber} (héraðsdómsmál nr. ${courtCaseNumber}). Niðurstaða Landsréttar: Staðfest. Sjá nánar á rettarvorslugatt.island.is`,
+        `Landsréttur hefur úrskurðað í máli ${appealCaseNumber} (héraðsdómsmál nr. ${courtCaseNumber}). Niðurstaða Landsréttar: Staðfest. Sjá nánar á rettarvorslugatt.is`,
       )
       expect(then.result).toEqual({ delivered: true })
     })
@@ -194,7 +194,7 @@ describe('InternalNotificationController - Send appeal completed notifications',
     it('should send sms with repealed ruling decision', () => {
       expect(mockSmsService.sendSms).toHaveBeenCalledWith(
         [prosecutor.mobile],
-        `Landsréttur hefur úrskurðað í máli ${appealCaseNumber} (héraðsdómsmál nr. ${courtCaseNumber}). Niðurstaða Landsréttar: Fellt úr gildi. Sjá nánar á rettarvorslugatt.island.is`,
+        `Landsréttur hefur úrskurðað í máli ${appealCaseNumber} (héraðsdómsmál nr. ${courtCaseNumber}). Niðurstaða Landsréttar: Fellt úr gildi. Sjá nánar á rettarvorslugatt.is`,
       )
       expect(then.result).toEqual({ delivered: true })
     })

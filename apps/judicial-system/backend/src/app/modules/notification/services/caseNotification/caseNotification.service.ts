@@ -222,7 +222,7 @@ export class CaseNotificationService extends BaseNotificationService {
       return { address: mobileNumbers, success: true }
     }
 
-    smsText = smsText.match(/rettarvorslugatt.island.is/g)
+    smsText = smsText.match(/rettarvorslugatt.is/g)
       ? smsText
       : `${smsText} ${notifications.smsTail}`
 

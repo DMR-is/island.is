@@ -183,7 +183,7 @@ describe('InternalNotificationController - Send appeal received by court notific
         `Kæra í máli ${courtCaseNumber} hefur borist Landsrétti. Frestur til að skila greinargerð er til ${formatDate(
           getStatementDeadline(receivedDate),
           'PPPp',
-        )}. Sjá nánar á rettarvorslugatt.island.is`,
+        )}. Sjá nánar á rettarvorslugatt.is`,
       )
     })
   })

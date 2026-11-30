@@ -440,7 +440,7 @@ describe('formatProsecutorReadyForCourtEmailNotification', () => {
     const type = CaseType.TRAVEL_BAN
     const court = 'Héraðsdómur Reykjavíkur'
     const policeCaseNumbers = ['007-2022-01']
-    const overviewUrl = 'https://rettarvorslugatt.island.is/test/overview'
+    const overviewUrl = 'https://rettarvorslugatt.is/test/overview'
 
     // Act
     const res = fn(policeCaseNumbers, type, court, overviewUrl)
@@ -448,7 +448,7 @@ describe('formatProsecutorReadyForCourtEmailNotification', () => {
     // Assert
     expect(res.subject).toBe(`Krafa um ${formatCaseType(type)} send`)
     expect(res.body).toBe(
-      `Þú hefur sent kröfu á Héraðsdóm Reykjavíkur vegna LÖKE máls 007-2022-01. Skjalið er aðgengilegt undir <a href="https://rettarvorslugatt.island.is/test/overview">málinu í Réttarvörslugátt</a>.`,
+      `Þú hefur sent kröfu á Héraðsdóm Reykjavíkur vegna LÖKE máls 007-2022-01. Skjalið er aðgengilegt undir <a href="https://rettarvorslugatt.is/test/overview">málinu í Réttarvörslugátt</a>.`,
     )
   })
 
@@ -457,7 +457,7 @@ describe('formatProsecutorReadyForCourtEmailNotification', () => {
     const type = CaseType.INTERNET_USAGE
     const court = 'Héraðsdómur Reykjavíkur'
     const policeCaseNumbers = ['007-2022-01']
-    const overviewUrl = 'https://rettarvorslugatt.island.is/test/overview'
+    const overviewUrl = 'https://rettarvorslugatt.is/test/overview'
 
     // Act
     const res = fn(policeCaseNumbers, type, court, overviewUrl)
@@ -467,7 +467,7 @@ describe('formatProsecutorReadyForCourtEmailNotification', () => {
       `Krafa um rannsóknarheimild send (${formatCaseType(type)})`,
     )
     expect(res.body).toBe(
-      `Þú hefur sent kröfu á Héraðsdóm Reykjavíkur vegna LÖKE máls 007-2022-01. Skjalið er aðgengilegt undir <a href="https://rettarvorslugatt.island.is/test/overview">málinu í Réttarvörslugátt</a>.`,
+      `Þú hefur sent kröfu á Héraðsdóm Reykjavíkur vegna LÖKE máls 007-2022-01. Skjalið er aðgengilegt undir <a href="https://rettarvorslugatt.is/test/overview">málinu í Réttarvörslugátt</a>.`,
     )
   })
 
@@ -476,7 +476,7 @@ describe('formatProsecutorReadyForCourtEmailNotification', () => {
     const type = CaseType.INDICTMENT
     const court = 'Héraðsdómur Reykjavíkur'
     const policeCaseNumbers = ['007-2022-02', '007-2022-01']
-    const overviewUrl = 'https://rettarvorslugatt.island.is/test/overview'
+    const overviewUrl = 'https://rettarvorslugatt.is/test/overview'
 
     // Act
     const res = fn(policeCaseNumbers, type, court, overviewUrl)
@@ -484,7 +484,7 @@ describe('formatProsecutorReadyForCourtEmailNotification', () => {
     // Assert
     expect(res.subject).toBe(`Ákæra send`)
     expect(res.body).toBe(
-      `Þú hefur sent ákæru á Héraðsdóm Reykjavíkur vegna LÖKE mála: 007-2022-02, 007-2022-01. Skjalið er aðgengilegt undir <a href="https://rettarvorslugatt.island.is/test/overview">málinu í Réttarvörslugátt</a>.`,
+      `Þú hefur sent ákæru á Héraðsdóm Reykjavíkur vegna LÖKE mála: 007-2022-02, 007-2022-01. Skjalið er aðgengilegt undir <a href="https://rettarvorslugatt.is/test/overview">málinu í Réttarvörslugátt</a>.`,
     )
   })
 })
@@ -505,7 +505,7 @@ describe('formatProsecutorReceivedByCourtSmsNotification', () => {
 
     // Assert
     expect(res).toBe(
-      'Héraðsdómur Reykjavíkur hefur móttekið kröfu um gæsluvarðhald sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.island.is.',
+      'Héraðsdómur Reykjavíkur hefur móttekið kröfu um gæsluvarðhald sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.is.',
     )
   })
 
@@ -524,7 +524,7 @@ describe('formatProsecutorReceivedByCourtSmsNotification', () => {
 
     // Assert
     expect(res).toBe(
-      'Héraðsdómur Reykjavíkur hefur móttekið kröfu um farbann sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.island.is.',
+      'Héraðsdómur Reykjavíkur hefur móttekið kröfu um farbann sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.is.',
     )
   })
 
@@ -543,7 +543,7 @@ describe('formatProsecutorReceivedByCourtSmsNotification', () => {
 
     // Assert
     expect(res).toBe(
-      'Héraðsdómur Reykjavíkur hefur móttekið kröfu um vistun á viðeigandi stofnun sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.island.is.',
+      'Héraðsdómur Reykjavíkur hefur móttekið kröfu um vistun á viðeigandi stofnun sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.is.',
     )
   })
 
@@ -562,7 +562,7 @@ describe('formatProsecutorReceivedByCourtSmsNotification', () => {
 
     // Assert
     expect(res).toBe(
-      'Héraðsdómur Reykjavíkur hefur móttekið kröfu um rannsóknarheimild (húsleit) sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.island.is.',
+      'Héraðsdómur Reykjavíkur hefur móttekið kröfu um rannsóknarheimild (húsleit) sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.is.',
     )
   })
 
@@ -581,7 +581,7 @@ describe('formatProsecutorReceivedByCourtSmsNotification', () => {
 
     // Assert
     expect(res).toBe(
-      'Héraðsdómur Reykjavíkur hefur móttekið kröfu um rannsóknarheimild sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.island.is.',
+      'Héraðsdómur Reykjavíkur hefur móttekið kröfu um rannsóknarheimild sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.is.',
     )
   })
 
@@ -600,7 +600,7 @@ describe('formatProsecutorReceivedByCourtSmsNotification', () => {
 
     // Assert
     expect(res).toBe(
-      'Héraðsdómur Reykjavíkur hefur móttekið ákæru sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.island.is.',
+      'Héraðsdómur Reykjavíkur hefur móttekið ákæru sem þú sendir og úthlutað málsnúmerinu R-898/2021. Sjá nánar á rettarvorslugatt.is.',
     )
   })
 })
@@ -1740,7 +1740,7 @@ describe('formatPrisonAdministrationRulingNotification', () => {
 
 describe('formatDefenderResubmittedToCourtEmailNotification', () => {
   it('should format email', () => {
-    const overviewUrl = 'https://rettarvorslugatt.island.is/overviewUrl'
+    const overviewUrl = 'https://rettarvorslugatt.is/overviewUrl'
     const court = 'Héraðsdómur Reykjavíkur'
     const courtCaseNumber = 'R-2022/999'
 
@@ -1751,7 +1751,7 @@ describe('formatDefenderResubmittedToCourtEmailNotification', () => {
     )
 
     expect(result.body).toEqual(
-      'Sækjandi í máli R-2022/999 hjá Héraðsdómi Reykjavíkur hefur endursent kröfuna á dóminn.<br /><br />Þú getur nálgast gögn málsins á <a href="https://rettarvorslugatt.island.is/overviewUrl">yfirlitssíðu málsins í Réttarvörslugátt</a>.',
+      'Sækjandi í máli R-2022/999 hjá Héraðsdómi Reykjavíkur hefur endursent kröfuna á dóminn.<br /><br />Þú getur nálgast gögn málsins á <a href="https://rettarvorslugatt.is/overviewUrl">yfirlitssíðu málsins í Réttarvörslugátt</a>.',
     )
     expect(result.subject).toEqual('Krafa í máli R-2022/999')
   })
