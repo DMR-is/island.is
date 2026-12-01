@@ -14,15 +14,16 @@
 # dd_enabled = false on purpose: the Datadog agent is an essential sidecar that
 # never exits, so the task would never finish. Logs go to CloudWatch instead.
 #
-# ⚠️ SCHEDULE DISABLED IN PROD (JUD-73). create_schedule = false, so everything
-# is provisioned — task definition, Step Functions state machine, SNS topics,
-# IAM — but the EventBridge rule that fires it at 02:00/09:00 is NOT created.
-# Nothing runs automatically. To enable, flip judicial_scheduler_schedule_enabled
-# to true (one line) and apply. The state machine can still be started manually
-# in the meantime for a verification run.
+# SCHEDULE PROVISIONED BUT DISABLED IN PROD (JUD-73). The module's own
+# schedule is switched off (create_schedule = false) because it cannot create the
+# EventBridge rule in a DISABLED state. The rule, target and role are therefore
+# managed below (aws_cloudwatch_event_rule.judicial_scheduler). The rule always
+# exists; judicial_scheduler_schedule_enabled only sets its state, so nothing
+# fires until cutover. To enable, set the variable to true (one line) and apply.
+# The state machine can also be started manually for a verification run.
 
 variable "judicial_scheduler_schedule_enabled" {
-  description = "Whether EventBridge triggers the scheduler on its cron. Disabled in prod until cutover — the task and its Step Function are still provisioned."
+  description = "Whether the EventBridge rule is ENABLED (fires on its cron) or DISABLED. The rule is always created; it stays DISABLED in prod until cutover."
   type        = bool
   default     = false
 }
@@ -42,14 +43,9 @@ module "judicial_scheduler" {
   subnet_ids       = module.infra_outputs.private_subnets
   security_groups  = [module.infra_outputs.services_shared_sg_id]
 
-  # EventBridge cron runs in UTC, same as the k8s CronJob. Only created when the
-  # schedule is enabled — see create_schedule below.
-  schedule_expression  = "cron(0 2,9 * * ? *)"
-  schedule_description = "Every day at 02:00 and 09:00 UTC"
-
-  # Disabled in prod: provision the task + Step Function but do not create the
-  # EventBridge rule, so nothing fires automatically until cutover (JUD-73).
-  create_schedule = var.judicial_scheduler_schedule_enabled
+  # The schedule is managed outside the module so it can be created DISABLED -
+  # see aws_cloudwatch_event_rule.judicial_scheduler below.
+  create_schedule = false
 
   dd_enabled = false
 
@@ -91,4 +87,48 @@ module "judicial_scheduler" {
       })
     }
   ]
+}
+
+# EventBridge rule -> Step Functions state machine. Managed here rather than via
+# the module's create_schedule, which has no way to create the rule DISABLED.
+# EventBridge cron runs in UTC, same as the k8s CronJob.
+resource "aws_cloudwatch_event_rule" "judicial_scheduler" {
+  name                = "${local.judicial_scheduler_task_name}-crons"
+  description         = "Every day at 02:00 and 09:00 UTC"
+  schedule_expression = "cron(0 2,9 * * ? *)"
+  state               = var.judicial_scheduler_schedule_enabled ? "ENABLED" : "DISABLED"
+}
+
+data "aws_iam_policy_document" "judicial_scheduler_eventbridge_assume" {
+  statement {
+    actions = ["sts:AssumeRole"]
+    principals {
+      type        = "Service"
+      identifiers = ["events.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "judicial_scheduler_eventbridge" {
+  name               = "${local.judicial_scheduler_task_name}-eventbridge-role"
+  assume_role_policy = data.aws_iam_policy_document.judicial_scheduler_eventbridge_assume.json
+}
+
+resource "aws_iam_role_policy" "judicial_scheduler_eventbridge" {
+  name = "start-scheduler-state-machine"
+  role = aws_iam_role.judicial_scheduler_eventbridge.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["states:StartExecution"]
+      Resource = [module.judicial_scheduler.state_machine_arn]
+    }]
+  })
+}
+
+resource "aws_cloudwatch_event_target" "judicial_scheduler" {
+  rule     = aws_cloudwatch_event_rule.judicial_scheduler.name
+  arn      = module.judicial_scheduler.state_machine_arn
+  role_arn = aws_iam_role.judicial_scheduler_eventbridge.arn
 }
