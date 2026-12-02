@@ -6,9 +6,9 @@
 # mailbox. On island.is they sat behind the internal nginx ingress.
 #
 # Here they run with no ALB: APRÓ ecs_service_worker + a CloudMap name
-# (judicial-system-<svc>.dmr.local:3333). The DMR dev security server reaches
+# (judicial-system-<svc>.judicial-dmr.local:3333). The DMR dev security server reaches
 # them over the TGW; each service SG allows only its private subnets on 3333.
-# Still missing: SS name lookup for dmr.local and publishing the services on
+# Still missing: SS name lookup for judicial-dmr.local and publishing the services on
 # the SS. See docs/dmr/remaining-services-plan.md.
 
 locals {

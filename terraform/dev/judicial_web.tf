@@ -5,7 +5,7 @@
 # evaluated AFTER api's /api/* rule (10). Same-origin with api (no CORS).
 #
 #   API_URL          = https://rettarvorslugatt.dev.dmr-dev.cloud (apex, browser)
-#   INTERNAL_API_URL = http://judicial-system-api.dmr.local:3333   (server-side, CloudMap)
+#   INTERNAL_API_URL = http://judicial-system-api.judicial-dmr.local:3333   (server-side, CloudMap)
 
 locals {
   judicial_web_service_name = "judicial-system-web"

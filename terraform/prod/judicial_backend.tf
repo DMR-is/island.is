@@ -2,7 +2,7 @@
 #
 # Source: island.is apps/judicial-system/backend/infra/judicial-system-backend.ts
 # No public ingress (ClusterIP on island.is). api reaches it in-VPC via CloudMap
-# at http://judicial-system-backend.dmr.local:3333.
+# at http://judicial-system-backend.judicial-dmr.local:3333.
 #
 # PORT=3333 (islandis pods listen on 3333; k8s remapped 80->3333, ECS has no remap).
 # RDS :5432 ingress from the shared services SG is opened on the DB side in the

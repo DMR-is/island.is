@@ -8,7 +8,7 @@
 # mailbox. On island.is they sat behind the internal nginx ingress.
 #
 # Here they run with no ALB: APRÓ ecs_service_worker + a CloudMap name
-# (judicial-system-<svc>.dmr.local:3333). The DMR prod security server reaches
+# (judicial-system-<svc>.judicial-dmr.local:3333). The DMR prod security server reaches
 # them over the TGW; each service SG allows only the prod X-Road VPC private
 # subnets on 3333 (the shared services SG stays closed to the X-Road VPC).
 #

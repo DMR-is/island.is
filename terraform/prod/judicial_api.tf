@@ -3,7 +3,7 @@
 # Source: island.is apps/judicial-system/api/infra/judicial-system-api.ts
 # Single-host path split: api owns /api/* at listener priority 10 (evaluated
 # BEFORE web's "/*" catch-all at 100). Talks to backend in-VPC via CloudMap:
-#   BACKEND_URL = http://judicial-system-backend.dmr.local:3333
+#   BACKEND_URL = http://judicial-system-backend.judicial-dmr.local:3333
 
 locals {
   judicial_api_service_name = "judicial-system-api"
