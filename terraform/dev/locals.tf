@@ -21,9 +21,9 @@ locals {
 
   # Image tags live in SSM, written by CI — see image_tags.tf.
 
-  # Internal CloudMap base (ecs_cluster namespace = dmr.local). Services register
+  # Internal CloudMap base (ecs_cluster namespace = judicial-dmr.local). Services register
   # <service_name>.<namespace>; A records carry no port so the :3333 is explicit.
-  internal_domain = "dmr.local"
+  internal_domain = "judicial-dmr.local"
 
   common_tags = {
     Owner     = "DevOps"

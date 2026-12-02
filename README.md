@@ -15,7 +15,7 @@ This fork runs only the judicial system, on DMR's own AWS (ECS/Fargate) instead 
 | Web | [judicial-system.rettarvorslugatt.dev.dmr-dev.cloud](https://judicial-system.rettarvorslugatt.dev.dmr-dev.cloud) |
 | API | same host, `/api/*` |
 | AWS | account profile `dmr-judev`, `eu-west-1`, ECS cluster `dev-dmr-judicial` |
-| Internal names | `<service>.dmr.local:3333` (CloudMap) |
+| Internal names | `<service>.judicial-dmr.local:3333` (CloudMap) |
 | X-Road security server | `ss.xroad.dev.dmr-dev.cloud` |
 | X-Road client | `IS-DEV/GOV/10014/Judicial-Client` |
 | X-Road provider | `IS-DEV/GOV/10014/Judicial-Protected` (`judicial-system-v2`, `judicial-system-mailbox-api`) |
