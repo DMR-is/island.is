@@ -136,12 +136,12 @@ module "judicial_backend" {
     SQS_QUEUE_NAME                          = module.infra_outputs.sqs_queue_name
     SQS_DEAD_LETTER_QUEUE_NAME              = module.infra_outputs.sqs_dlq_name
     SQS_REGION                              = "eu-west-1"
-    BLOCKED_API_INTEGRATION                 = "POLICE_DIGITAL_CASE_FILES"
+    BLOCKED_API_INTEGRATION                 = ""
     USE_MICROSOFT_GRAPH_API_FOR_COURT_ROBOT = "true"
     AUDIT_TRAIL_USE_GENERIC_LOGGER          = "false"
     AUDIT_TRAIL_GROUP_NAME                  = local.audit_log_group_name
     AUDIT_TRAIL_REGION                      = "eu-west-1"
-    NOVA_SENDER_NAME                        = "Island.is"
+    NOVA_SENDER_NAME                        = "RVG"
 
     # DB (JM-34): plain env; DB_PASS via parameter_store_secret_names.
     DB_HOST          = local.judicial_backend_db_env.DB_HOST
