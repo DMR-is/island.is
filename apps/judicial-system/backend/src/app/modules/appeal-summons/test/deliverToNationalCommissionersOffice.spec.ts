@@ -40,6 +40,7 @@ describe('AppealSummonsService - Deliver to national commissioners office', () =
     policeCaseNumbers: ['007-2026-1'],
     rulingDate: new Date('2026-05-01T00:00:00.000Z'),
     prosecutorsOffice: { name: 'Lögreglustjórinn á höfuðborgarsvæðinu' },
+    appealProsecutor: { nationalId: '1111111119' },
     defendants: [
       {
         id: defendantId,
@@ -79,7 +80,7 @@ describe('AppealSummonsService - Deliver to national commissioners office', () =
     mockCaseRepositoryService = module.caseRepositoryService
     transaction = {} as Transaction
     ;(
-      mockAppealSummonsRepositoryService.findServiceRecipientById as jest.Mock
+      mockAppealSummonsRepositoryService.findServiceRecipientByIdForUpdate as jest.Mock
     ).mockResolvedValue(service)
   })
 
@@ -108,12 +109,14 @@ describe('AppealSummonsService - Deliver to national commissioners office', () =
         },
       )
 
+    // The row lock, and the ancestor walk in the same transaction so it does
+    // not take a second connection while the lock is held.
     expect(
-      mockAppealSummonsRepositoryService.findServiceRecipientById,
-    ).toHaveBeenCalledWith(serviceId, summonsId, {
-      transaction,
-      lock: true,
-    })
+      mockAppealSummonsRepositoryService.findServiceRecipientByIdForUpdate,
+    ).toHaveBeenCalledWith(serviceId, summonsId, { transaction })
+    expect(
+      mockCaseRepositoryService.findOriginalAncestorId,
+    ).toHaveBeenCalledWith(theCase, { transaction })
     expect(mockPoliceService.createDocument).toHaveBeenCalledWith(
       expect.objectContaining({
         caseId,
@@ -126,6 +129,7 @@ describe('AppealSummonsService - Deliver to national commissioners office', () =
           },
           { code: 'RVG_DOCUMENT_ID', value: serviceId },
           { code: 'RECEIVER_SSN', value: '0000000000' },
+          { code: 'PROSECUTOR_SSN', value: '1111111119' },
         ]),
       }),
     )
@@ -146,7 +150,7 @@ describe('AppealSummonsService - Deliver to national commissioners office', () =
       externalPoliceDocumentId: uuid(),
     } as AppealSummonsServiceRecipient
     ;(
-      mockAppealSummonsRepositoryService.findServiceRecipientById as jest.Mock
+      mockAppealSummonsRepositoryService.findServiceRecipientByIdForUpdate as jest.Mock
     ).mockResolvedValueOnce(alreadyDelivered)
 
     const result =

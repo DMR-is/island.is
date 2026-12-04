@@ -135,7 +135,7 @@ module "judicial_backend" {
     AUDIT_TRAIL_USE_GENERIC_LOGGER          = "false"
     AUDIT_TRAIL_GROUP_NAME                  = local.audit_log_group_name
     AUDIT_TRAIL_REGION                      = "eu-west-1"
-    NOVA_SENDER_NAME                        = "Island Dev"
+    NOVA_SENDER_NAME                        = "RVG DEV"
 
     # DB (JM-34): plain env; DB_PASS via parameter_store_secret_names.
     DB_HOST          = local.judicial_backend_db_env.DB_HOST
